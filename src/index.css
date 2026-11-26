@@ -1,0 +1,189 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:where([data-theme="ebene"], [data-theme="ebene"] *, .dark, .dark *));
+
+/* ---------- Brand tokens (Charte MALADO) ---------- */
+@theme {
+  --font-sans: "Jost", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-heading: "Cormorant Garamond", Georgia, serif;
+
+  --color-ebene: #0e0b09;
+  --color-cognac: #8a5a2e;
+  --color-bronze: #c08a4f;
+  --color-or: #d9b26f;
+  --color-ivoire: #f6f1ea;
+  --color-sable: #e8dcc9;
+  --color-rubis: #9b1b30;
+  --color-saphir: #1f3a68;
+  --color-emeraude: #1e6b52;
+  --color-imperial: #4b2a6b;
+  --color-wa: #25d366;
+
+  --ease-luxe: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-fg: var(--fg);
+  --color-line: var(--line);
+  --color-gold: var(--gold);
+  --color-success: var(--success);
+  --color-danger: var(--danger);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+}
+
+/* ---------- Ébène Theme (Default Dark Luxe) ---------- */
+:root,
+[data-theme="ebene"] {
+  color-scheme: dark;
+  --radius: 0.75rem;
+
+  --bg: #0e0b09;
+  --surface: #1a1410;
+  --surface-2: #241c16;
+  --fg: #f3ece2;
+  --line: #3a2f26;
+  --gold: #d9b26f;
+  --success: #3fa37a;
+  --danger: #f07a8a;
+  --logo-filter: invert(1) brightness(1.1);
+  --grain-opacity: 0.045;
+
+  --background: #0e0b09;
+  --foreground: #f3ece2;
+  --card: #1a1410;
+  --card-foreground: #f3ece2;
+  --popover: #1a1410;
+  --popover-foreground: #f3ece2;
+  --primary: #c08a4f;
+  --primary-foreground: #0e0b09;
+  --secondary: #241c16;
+  --secondary-foreground: #f3ece2;
+  --muted: #241c16;
+  --muted-foreground: #a89b8c;
+  --accent: #c08a4f;
+  --accent-foreground: #0e0b09;
+  --destructive: #f07a8a;
+  --border: #3a2f26;
+  --input: #3a2f26;
+  --ring: #d9b26f;
+}
+
+/* ---------- Ivoire Theme (Editorial Light) ---------- */
+[data-theme="ivoire"] {
+  color-scheme: light;
+  --radius: 0.75rem;
+
+  --bg: #f6f1ea;
+  --surface: #ffffff;
+  --surface-2: #efe6d9;
+  --fg: #1a1410;
+  --line: #e0d4c3;
+  --gold: #8a6428;
+  --success: #1e6b52;
+  --danger: #9b1b30;
+  --logo-filter: none;
+  --grain-opacity: 0.025;
+
+  --background: #f6f1ea;
+  --foreground: #1a1410;
+  --card: #ffffff;
+  --card-foreground: #1a1410;
+  --popover: #ffffff;
+  --popover-foreground: #1a1410;
+  --primary: #8a5a2e;
+  --primary-foreground: #ffffff;
+  --secondary: #efe6d9;
+  --secondary-foreground: #1a1410;
+  --muted: #efe6d9;
+  --muted-foreground: #6b5e50;
+  --accent: #8a5a2e;
+  --accent-foreground: #ffffff;
+  --destructive: #9b1b30;
+  --border: #e0d4c3;
+  --input: #d8cab6;
+  --ring: #8a6428;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 0.4s var(--ease-luxe), color 0.4s var(--ease-luxe);
+  }
+  ::selection {
+    background: var(--primary);
+    color: var(--primary-foreground);
+  }
+}
+
+/* Subtle tactile grain */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  opacity: var(--grain-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@layer components {
+  .eyebrow {
+    @apply text-[0.7rem] font-medium uppercase tracking-[0.32em] text-gold;
+  }
+  .display {
+    font-family: var(--font-display);
+    @apply font-medium leading-[0.98] tracking-tight;
+  }
+  .hairline {
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    @apply h-px w-full opacity-50;
+  }
+  .gold-text {
+    background: linear-gradient(100deg, #8a5a2e, #d9b26f 45%, #f3dfae 55%, #c08a4f);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .luxe-card {
+    @apply rounded-2xl border border-line bg-surface shadow-sm;
+  }
+}
