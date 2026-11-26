@@ -1,0 +1,45 @@
+name: MALADO Admin — Self-Hosted CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: malado-admin-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality-test-and-build:
+    name: Typecheck, Lint, Vitest & Production Build (VPS Self-Hosted)
+    runs-on: self-hosted
+    timeout-minutes: 15
+    env:
+      VITE_API_URL: https://api.malado.fr/api/v1
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies (reproducible npm ci)
+        run: npm ci --no-audit --no-fund
+
+      - name: TypeScript strict check (tsc -b)
+        run: npx tsc -b
+
+      - name: ESLint check
+        run: npm run lint
+
+      - name: Run Vitest unit & component tests
+        run: npx vitest run
+
+      - name: Build production SPA bundle
+        run: npm run build
