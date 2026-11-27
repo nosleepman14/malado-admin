@@ -13,6 +13,7 @@ interface RetryableRequestConfig extends InternalAxiosRequestConfig {
 
 export const http = axios.create({
   baseURL: env.VITE_API_URL,
+  withCredentials: true,
   headers: {
     'Content-Type': 'application/json',
   },
@@ -28,26 +29,33 @@ http.interceptors.request.use((config) => {
 
 let refreshPromise: Promise<string | null> | null = null;
 
-async function refreshAccessToken(): Promise<string | null> {
+async function refreshAccessToken(silent = false): Promise<string | null> {
   const { refreshToken, setSession, clearSession } = useAuthStore.getState();
-  if (!refreshToken) {
-    clearSession();
-    return null;
-  }
 
   try {
     const res = await axios.post<{ user: StaffUser; tokens: AuthTokens }>(
       `${env.VITE_API_URL}/auth/refresh`,
-      { refreshToken },
-      { headers: { 'Content-Type': 'application/json' } },
+      refreshToken ? { refreshToken } : {},
+      {
+        withCredentials: true,
+        headers: { 'Content-Type': 'application/json' },
+      },
     );
     setSession(res.data.user, res.data.tokens);
     return res.data.tokens.accessToken;
   } catch {
     clearSession();
-    toast.error('Session expirée. Veuillez vous reconnecter.');
+    if (!silent) {
+      toast.error('Session expirée. Veuillez vous reconnecter.');
+    }
     return null;
   }
+}
+
+export async function rehydrateAdminSession(): Promise<void> {
+  if (typeof window === 'undefined') return;
+  if (useAuthStore.getState().accessToken) return;
+  await refreshAccessToken(true);
 }
 
 http.interceptors.response.use(
