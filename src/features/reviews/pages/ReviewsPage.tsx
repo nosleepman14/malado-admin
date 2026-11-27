@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Star } from 'lucide-react';
+import { QrCode, Star } from 'lucide-react';
 import {
   ConfirmDialog,
   EmptyState,
@@ -7,8 +7,10 @@ import {
   PaginationBar,
 } from '@/components/shared';
 import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
 import { ModerateReviewDialog } from '../components/ModerateReviewDialog';
+import { ReviewQrDialog } from '../components/ReviewQrDialog';
 import { ReviewsFiltersBar } from '../components/ReviewsFiltersBar';
 import { ReviewsTable } from '../components/ReviewsTable';
 import { useDeleteReview, useReviewsAdminQuery } from '../hooks';
@@ -27,6 +29,7 @@ export function ReviewsPage() {
   const [filters, setFilters] = useState<ReviewsQueryParams>(INITIAL_FILTERS);
   const [moderating, setModerating] = useState<AdminReview | null>(null);
   const [deleting, setDeleting] = useState<AdminReview | null>(null);
+  const [qrOpen, setQrOpen] = useState(false);
 
   const { data, isLoading } = useReviewsAdminQuery(filters);
   const deleteMut = useDeleteReview();
@@ -42,11 +45,17 @@ export function ReviewsPage() {
         title="Modération des avis clients"
         description="Validez les avis avant publication, mettez en avant les plus beaux retours et répondez au nom de la Maison."
         actions={
-          pendingCount > 0 ? (
-            <Badge className="bg-or/20 text-gold border-or/40 px-3 py-1 text-xs">
-              {pendingCount} avis en attente de modération
-            </Badge>
-          ) : undefined
+          <div className="flex flex-wrap items-center gap-2">
+            {pendingCount > 0 && (
+              <Badge className="bg-or/20 text-gold border-or/40 px-3 py-1 text-xs">
+                {pendingCount} avis en attente de modération
+              </Badge>
+            )}
+            <Button variant="outline" size="sm" onClick={() => setQrOpen(true)}>
+              <QrCode className="h-4 w-4 mr-2" />
+              QR Code Boutique
+            </Button>
+          </div>
         }
       />
 
@@ -79,6 +88,8 @@ export function ReviewsPage() {
           />
         </>
       )}
+
+      <ReviewQrDialog open={qrOpen} onOpenChange={setQrOpen} />
 
       <ModerateReviewDialog
         review={moderating}
