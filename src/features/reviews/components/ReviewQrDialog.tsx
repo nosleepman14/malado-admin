@@ -11,16 +11,28 @@ import {
 } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { env } from '@/lib/env';
 
 interface ReviewQrDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
 }
 
+function resolveDefaultReviewUrl(): string {
+  if (env.VITE_SITE_URL) {
+    return `${env.VITE_SITE_URL.replace(/\/+$/, '')}/avis`;
+  }
+  if (
+    typeof window !== 'undefined' &&
+    window.location.hostname.endsWith('ambo-tech.com')
+  ) {
+    return 'https://malado.ambo-tech.com/avis';
+  }
+  return 'https://malado.fr/avis';
+}
+
 export function ReviewQrDialog({ open, onOpenChange }: ReviewQrDialogProps) {
-  const [storefrontUrl, setStorefrontUrl] = useState(
-    'https://malado.fr/avis',
-  );
+  const [storefrontUrl, setStorefrontUrl] = useState(resolveDefaultReviewUrl);
   const qrContainerRef = useRef<HTMLDivElement>(null);
 
   function handleDownloadSvg() {
